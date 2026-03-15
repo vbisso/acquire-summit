@@ -60,11 +60,14 @@ window.handleSubmit = async function (e) {
   };
 
   try {
-    const res = await fetch("http://localhost:3001/api/leads/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    const res = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/leads/submit`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+    );
 
     if (!res.ok) throw new Error("Submission failed");
 
