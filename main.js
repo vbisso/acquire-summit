@@ -78,3 +78,60 @@ window.handleSubmit = async function (e) {
     console.error(err);
   }
 };
+
+// ── page load animations (hero) ─────────
+const heroElements = [
+  { selector: "nav", delay: 0 },
+  { selector: ".hero-tag", delay: 100 },
+  { selector: "h1", delay: 200 },
+  { selector: ".hero-sub", delay: 350 },
+  { selector: ".countdown", delay: 500 },
+  { selector: ".hero-cta", delay: 620 },
+  { selector: ".seats-note", delay: 720 },
+];
+
+heroElements.forEach(({ selector, delay }) => {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  el.style.opacity = "0";
+  el.style.transform = "translateY(18px)";
+  el.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+  setTimeout(() => {
+    el.style.opacity = "1";
+    el.style.transform = "translateY(0)";
+  }, delay);
+});
+
+// ── scroll animations (everything below hero) ──────────────
+const scrollEls = document.querySelectorAll(`
+  .stats-bar > div,
+  .value-card,
+  .section-tag,
+  .section-title,
+  .section-sub,
+  .qualifier-pill,
+  .form-inner > div,
+  .tech-card,
+  footer
+`);
+
+scrollEls.forEach((el) => {
+  el.style.opacity = "0";
+  el.style.transform = "translateY(24px)";
+  el.style.transition = "opacity 0.65s ease, transform 0.65s ease";
+});
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 },
+);
+
+scrollEls.forEach((el) => observer.observe(el));
